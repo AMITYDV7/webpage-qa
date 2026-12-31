@@ -61,6 +61,7 @@ st.markdown(
 @st.cache_resource
 def get_chain():
     model = ChatGroq(model="openai/gpt-oss-20b")
+    api_key=st.secrets["GROQ_API_KEY"]
     prompt = PromptTemplate(
         template="""
     Answer the following question based only on the given context.
