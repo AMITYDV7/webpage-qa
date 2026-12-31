@@ -1,0 +1,6 @@
+streamlit
+langchain-community
+langchain-groq
+langchain-core
+beautifulsoup4
+python-dotenv
