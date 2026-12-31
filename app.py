@@ -58,26 +58,32 @@ st.markdown(
 
 
 # ---------- LLM chain ----------
+
 @st.cache_resource
 def get_chain():
-    model = ChatGroq(model="openai/gpt-oss-20b")
-    api_key=st.secrets["GROQ_API_KEY"]
+    model = ChatGroq(
+        model="openai/gpt-oss-20b",
+        api_key=st.secrets["GROQ_API_KEY"]
+    )
+
     prompt = PromptTemplate(
         template="""
-    Answer the following question based only on the given context.
+        Answer the following question based only on the given context.
 
-    Context:
-    {text}
+        Context:
+        {text}
 
-    Question:
-    {question}
+        Question:
+        {question}
 
-    If the answer is not available in the context,
-    say that you don't know.
-    """,
+        If the answer is not available in the context,
+        say that you don't know.
+        """,
         input_variables=["text", "question"],
     )
+
     return prompt | model | StrOutputParser()
+
 
 
 st.session_state.setdefault("messages", [])
